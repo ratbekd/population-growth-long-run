@@ -262,7 +262,7 @@ implications, illustrates them numerically, and extends them to semi-endogenous 
 quality that acts on the costs of children only. Section~\ref{sec:empirics} presents the evidence on the
 habitat--fertility link, and Section~\ref{sec:quant} calibrates the habitat block to it and computes the
 clean-research thresholds of nine countries. Section~\ref{sec:policy} discusses policy and
-Section~\ref{sec:conclusion} concludes. The appendices report the budget-based tests, a cross-country
+Section~\ref{sec:conclusion} concludes. The appendices set out the model details and report the budget-based tests, a cross-country
 consistency check, the welfare analysis of remediation and clean research, simulated country paths, and
 cross-country evidence on the scale effect.
 
@@ -318,28 +318,25 @@ because the evidence of Section~\ref{sec:empirics} points to both. Section~\ref{
 and environmental quality act through different channels. Households take $\epsilon_t$, and hence
 $\alpha_t$ and $\phi_t$, as given.
 
-\subsection{Production, ideas and clean knowledge}
+\subsection{Output, pressure and clean knowledge}
 A share $R_t$ of effective labour works in clean research, described below, and the rest in production:
 \begin{align}
 Y_t=A_t^{\sigma}(1-R_t)H_t,\qquad \sigma\ge0,
 \label{eq:Y_hab}
 \end{align}
-so that the wage per unit of human capital is $w_t=A_t^{\sigma}$. The stock of ideas follows the bounded
-law of \citet{STRULIK2024104943}, driven by effective labour in production,
+so that the wage per unit of human capital is $w_t=A_t^{\sigma}$. General ideas $A_t$ grow according to the bounded law of \citet{STRULIK2024104943}, which
+Appendix~\ref{app:model} sets out. Together with the human-capital technology below, that law makes
+income per capita, $y_t\equiv Y_t/L_t$, grow at a constant rate once population stabilises
+(Proposition~\ref{prop:saturation}):
 \begin{align}
-A_{t+1}=(1+g_{A,t})A_t,
-\qquad
-g_{A,t}=\frac{\bar g_A}{1+\omega\exp\!\left(-(1-R_t)H_t/A_t\right)},
-\qquad \bar g_A>0,\ \omega>0,
-\label{eq:gA_logistic}
+\lim_{t\to\infty}\frac{y_{t+1}}{y_t}=1+g_y,
+\label{eq:limits_saturated}
 \end{align}
-which, as Strulik notes, implements a learning-by-doing assumption. Idea growth lies between the
-positive lower bound $\underline g_A=\bar g_A/(1+\omega)$ and the ceiling $\bar g_A$; it converges to
-the ceiling when $(1-R_t)H_t/A_t\to\infty$. Proposition~\ref{prop:saturation} establishes conditions
-for this convergence.\footnote{With the
-iso-elastic law of \citet{jones22}, $A_{t+1}-A_t=A_t^{1-\beta}H_t^{\lambda}$, the steady state with a
-declining population exists but, as \citet[Section~2.5]{STRULIK2024104943} shows, is not
-asymptotically stable. We use the bounded law throughout.}
+where $g_y$ is set by the ceiling of idea growth and the returns to education. With the
+calibration of Section~\ref{sub:illustration}, it corresponds to income growth of $1.84$ per cent
+a year. The analysis below takes this long-run growth as given. During the transition, idea growth
+can stay near its lower bound for a long time (Remark~\ref{rem:transition}); Section~\ref{sec:quant}
+abstracts from that slowdown.
 
 Production degrades the habitat. Because output has mass, producing more of it requires more material
 input, and the marginal product of resources is bounded \citep{DZHUMASHEV2024}; output cannot grow
@@ -376,7 +373,7 @@ independent of education choices; the semi-endogenous law of Section~\ref{sub:se
 effective labour instead.
 A common shortcut sets $P_t=Y_t/A_t^{\zeta}$. With $\nu=0$ and constant $R$, \eqref{eq:B_law}
 delivers the same asymptotic rate of decoupling in the saturated limit when
-$\zeta=\ln(1+\delta_BR)/\ln(1+\bar g_A)$; matching pressure levels also requires a normalisation of
+$\zeta=\ln(1+\delta_BR)/\ln(1+\bar g_A)$, where $\bar g_A$ is the ceiling of idea growth; matching pressure levels also requires a normalisation of
 the knowledge stocks. We assume that the benefits of clean knowledge cannot be privately
 appropriated, so there is no privately financed clean research and $R_t=0$ in the absence of public
 funding. We leave private innovation incentives outside the model; \citet{beulmann2025} analyse
@@ -474,96 +471,23 @@ time unchanged. At a given habitat, taxes reduce consumption and education spend
 fertility and time allocations unchanged. In equilibrium, however, policy can change these choices
 through its effect on environmental quality.
 
-\begin{corollary}[Goods costs]
-\label{cor:goods}
-If each child also requires goods worth $\kappa_t=k(\epsilon_t)W_t$, with $k(\epsilon)\ge0$ and
-$k'(\epsilon)\le0$, fertility is $n_t=(\alpha_t-\Gamma)/[(1+\alpha_t)\Phi(\epsilon_t)]$, where
-$\Phi\equiv\phi+k$ is the full cost of a child as a share of after-tax full income. The fertility
-elasticity uses $\chi_\Phi\equiv-\mathrm{d}\ln\Phi/\mathrm{d}\ln\epsilon$ in place of $\chi$.
-The stationary-habitat and clean-research-threshold results extend with $\phi$ replaced by $\Phi$,
-subject to the corresponding existence, interiority and stability conditions. In particular,
-replacement fertility requires $\Phi(\epsilon^\ast)<1$. Labour supply also depends on the composition
-of child costs:
-\[
-\ell_t=\frac{1+\gamma\theta+
-\dfrac{k(\epsilon_t)}{\Phi(\epsilon_t)}(\alpha_t-\Gamma)}{1+\alpha_t}.
-\]
-Appendix~\ref{app:budget} derives this expression and the expenditure-share restrictions.
-\end{corollary}
-
-A goods cost, unlike a time cost, moves labour supply, and with it the fixed point
-\eqref{eq:alpha_fixed_point} below; Appendix~\ref{app:budget} uses the distinction,
-and the invariance of expenditure shares to every cost, to separate tastes from costs in budget data.
+Only the total response $\mathcal{K}\xi+\chi$ matters for the dynamics in
+Section~\ref{sec:theory}; the split between tastes and costs matters for the evidence in
+Section~\ref{sec:empirics}. If each child also requires goods, such as housing, the results below
+hold with the full cost of a child in place of the time cost (Corollary~\ref{cor:goods} in
+Appendix~\ref{app:model}).
 
 \subsection{Within-period equilibrium}
-We now return to the baseline with time costs only, $k=0$. The goods-cost extension changes labour
-supply and requires the corresponding modification of the fixed point and its comparative statics.
-Output depends on the taste for children through labour supply, and habitat depends on output, so the
-taste for children solves the fixed point
-\begin{align}
-\alpha_t=\alpha\!\left(\frac{\bar E\,\mathcal{Q}\big(A_t^{\sigma}(1-R)h_t\ell(\alpha_t)L_t/B_t;\tau_r\big)}{L_t}\right).
-\label{eq:alpha_fixed_point}
-\end{align}
-Because $\ell$ does not depend on $\phi$, the time cost does not enter \eqref{eq:alpha_fixed_point};
-it is determined residually as $\phi_t=\phi(\epsilon_t)$. For each state visited by the economy, we
-assume that the fixed point admits an interior solution with $\alpha_t>\Gamma$. Since $\ell'<0$,
-$\mathcal{Q}_P<0$ and $\alpha'\ge0$, the right-hand side is non-decreasing in $\alpha_t$. We further
-require its slope at the solution to be below one, so that
-$J_t\equiv1-\alpha'(\epsilon_t)\,\bar E\,\mathcal{Q}_P\,A_t^{\sigma}(1-R)h_t\ell'(\alpha_t)/B_t>0$.
-This slope condition establishes local uniqueness and permits implicit differentiation; existence
-is maintained separately. The following comparative statics hold on this interior equilibrium branch.
-
-\begin{proposition}[Within-period effects and human-capital scaling]
-\label{prop:tax}
-\begin{enumerate}
-\item[(i)] A more productive or better educated population raises the pressure on the habitat, and a
-larger one also crowds it; each lowers habitat per capita and fertility and does not raise the taste for
-children. A larger stock of clean knowledge has the opposite effects.
-\item[(ii)] Remediation raises habitat per capita and fertility:
-\begin{align}
-\frac{\partial\ln n_t}{\partial\tau_r}=\big[\mathcal{K}(\alpha_t)\,\xi+\chi\big]\,
-\frac{\partial\ln\epsilon_t}{\partial\tau_r},
-\qquad
-\frac{\partial\ln\epsilon_t}{\partial\tau_r}=\frac{\mathcal{Q}_{\tau_r}}{\mathcal{Q}\,J_t}>0 .
-\label{eq:dn_dtau}
-\end{align}
-\item[(iii)] Holding the current state $(A_t,h_t,L_t,B_t)$ fixed, clean research lowers income per
-capita, and remediation does not raise it, lowering it when $\alpha'>0$ through labour supply.
-Both policies lower the human capital of the next generation. Along a saturated growth path with
-stationary population, holding the stationary household parameters fixed, the normalised
-human-capital level $h_t/A_t^{\sigma\theta/(1-\theta)}$ is proportional to
-$(1-\tau_r-R)^{\theta/(1-\theta)}$.
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-Parts (i) and (ii) follow from the implicit function theorem applied to \eqref{eq:alpha_fixed_point}
-and from \eqref{eq:S_def}. For (iii), $y_t=A_t^{\sigma}(1-R)h_t\ell(\alpha_t)$. Remediation raises
-$\alpha_t$ when $\alpha'>0$ and leaves it unchanged otherwise, while $\ell'<0$. An increase in $R$
-also raises current habitat by withdrawing labour from production:
-$\partial\ln\epsilon_t/\partial R=-P_t\mathcal{Q}_P/[(1-R)\mathcal{Q}J_t]>0$.
-Thus clean research lowers current output per capita both directly and, when $\alpha'>0$, through
-labour supply. Both policies reduce $1-\tau$ and weakly reduce $q^\circ(\alpha_t,\phi_t)$ and $s_t$
-through the habitat response, so
-$h_{t+1}=\vartheta\big((1-\tau)q^\circ A_t^{\sigma}h_t\big)^{\theta}s_t^{\eta}$ falls.
-
-For the asymptotic scaling, let $a=\sigma\theta/(1-\theta)$ and $z_t=h_t/A_t^a$. On the saturated
-path with constant $\alpha$ and $\phi$, the normalised human-capital recursion is
-\[
-z_{t+1}=\vartheta(q^\circ)^{\theta}s^{\eta}(1-\tau)^{\theta}
-(1+\bar g_A)^{-a}z_t^{\theta}.
-\]
-Since $0<\theta<1$, its positive fixed point is proportional to
-$(1-\tau)^{\theta/(1-\theta)}$. This is the financing effect conditional on stationary household
-parameters; the level of $A_t$ can also differ across policy transitions.
-\end{proof}
-
-Given $\alpha_t$, the economy evolves according to \eqref{eq:Llaw_hab}, \eqref{eq:gA_logistic},
-\eqref{eq:B_law} and
-\begin{align}
-h_{t+1}=\vartheta\big((1-\tau)\,q^\circ(\alpha_t,\phi_t)\,A_t^{\sigma}h_t\big)^{\theta}s_t^{\eta}.
-\label{eq:h_tax_dyn}
-\end{align}
+Within a period, the taste for children affects labour supply, labour supply affects output and
+pressure, and pressure affects habitat per capita. Habitat per capita therefore solves a fixed point,
+which Appendix~\ref{app:model} states together with the conditions we maintain for a locally unique
+interior solution. Its comparative statics are intuitive: a larger, more productive or better
+educated population lowers habitat per capita and fertility; a larger stock of clean knowledge or
+more remediation raises them; and both policy instruments lower the human capital of the next
+generation through the labour-income tax that finances them (Proposition~\ref{prop:tax}). Given the
+within-period solution, population evolves according to \eqref{eq:Llaw_hab}, clean knowledge
+according to \eqref{eq:B_law}, and ideas and human capital according to the laws in
+Appendix~\ref{app:model}.
 
 \section{Stationary population and endogenous decoupling}
 \label{sec:theory}
@@ -608,57 +532,15 @@ converted survey gradient $\hat S\approx0.21$ from Section~\ref{sub:xi} as the l
 target places the model in the monotone region, with a half-life of about three generations.
 This calculation assumes that the survey association transfers to the stationary point.
 
-\subsection{Saturation of idea growth}
-With a positive stationary population, what matters for the ideas law is the ratio of effective labour
-to knowledge. Along a path with constant growth rates, \eqref{eq:h_tax_dyn} implies
-$1+g_h=(1+g_A)^{\sigma\theta/(1-\theta)}$, so that $H_t/A_t$ drifts at the rate
-$(1+g_A)^{\sigma\theta/(1-\theta)-1}$.
-
-\begin{proposition}[Saturation]
-\label{prop:saturation}
-Maintain constant feasible policy and an interior household solution. Let $L_t\to L^\ast>0$ and
-$\alpha_t\to\alpha^\ast>\Gamma$. If $(1+\sigma)\theta>1$, then $H_t/A_t\to\infty$
-and $g_{A,t}\to\bar g_A$, and income per capita grows at
-\begin{align}
-1+g_y=(1+\bar g_A)^{\zeta^\ast},
-\qquad \zeta^\ast\equiv\frac{\sigma}{1-\theta}.
-\label{eq:limits_saturated}
-\end{align}
-If $(1+\sigma)\theta<1$, idea growth converges to its lower bound $\underline g_A$.
-The boundary case $(1+\sigma)\theta=1$ is not characterised here.
-\end{proposition}
-
-\begin{proof}
-Write $a_t=\ln A_t$, $x_t=\ln h_t$ and $z_t=x_t-a_t$. Since $L_t\to L^\ast>0$,
-$n_t\to1$; together with $\alpha_t\to\alpha^\ast>\Gamma$, the household solution implies that
-$\phi_t$, $q^\circ_t$, $s_t$ and $\ell_t$ converge to positive constants. Thus
-$z_{t+1}=c_t+\theta z_t+[(1+\sigma)\theta-1]a_t-\ln(1+g_{A,t})$, where $c_t$ converges to a finite
-constant. Since $g_{A,t}\ge\underline g_A>0$, $a_t\to\infty$, and since $0<\theta<1$, the sign of
-$(1+\sigma)\theta-1$ decides whether $z_t$ diverges to plus or minus infinity. As
-$H_t/A_t=\ell_tL_t\exp(z_t)$, applying \eqref{eq:gA_logistic} gives the limits. The human-capital
-recursion then gives \eqref{eq:limits_saturated}.
-\end{proof}
-
-\begin{remark}[The lower bound governs transitions]
-\label{rem:transition}
-Proposition~\ref{prop:saturation} is asymptotic. Along the transition $H_t/A_t$ may first fall for many
-generations, so that $g_{A,t}$ stays close to its lower bound for a long time. Under
-$(1+\sigma)\theta>1$, the upper bound governs the stationary-population limit. In this regime,
-long-run growth is set by the ceiling $\bar g_A$, which we calibrate, and is the same
-whether population is stationary or declines slowly enough for idea growth to saturate
-(Proposition~\ref{prop:threshold}). What the habitat mechanism determines is whether
-population settles, at what level, and what that requires of clean technology.
-\end{remark}
-
 \subsection{Endogenous decoupling}
 \label{sub:decoupling}
 Pressure is the ratio $P_t=Y_t/B_t$. If the limiting growth factor of clean knowledge strictly
 exceeds that of output, pressure vanishes; if it is strictly smaller, pressure diverges. Equal
-limiting growth factors do not determine the behaviour of the ratio. At a stationary population
-in the saturated regime, output grows by $(1+\bar g_A)^{\zeta^\ast}$ per generation. This defines
-the threshold for clean progress,
+limiting growth factors do not determine the behaviour of the ratio. At a stationary population,
+output grows by the factor $1+g_y$ per generation. This defines the threshold for clean progress
+per generation,
 \begin{align}
-g_B^\ast\equiv(1+\bar g_A)^{\zeta^\ast}-1,
+g_B^\ast\equiv g_y,
 \label{eq:gB_star}
 \end{align}
 and the stationary population that a habitat under no pressure supports,
@@ -670,7 +552,7 @@ L^\ast(\tau_r)\equiv\frac{\bar E\,Q_\infty(\tau_r)}{\epsilon^\ast}.
 \begin{proposition}[Endogenous decoupling and the stationary population]
 \label{prop:threshold}
 \label{prop:decoupling}
-Let $(1+\sigma)\theta>1$, let $\epsilon^\ast$ satisfy $0<S<2$, and let $R>0$ and $\tau_r\ge0$ be
+Maintain the saturation conditions of Proposition~\ref{prop:saturation}, let $\epsilon^\ast$ satisfy $0<S<2$, and let $R>0$ and $\tau_r\ge0$ be
 constant, with $\tau_r+R<1$. Maintain the interior equilibrium conditions of Section~\ref{sec:model}.
 \begin{enumerate}
 \item[(i)] If $\delta_BR\,L^\ast(\tau_r)^{\nu}>g_B^\ast$, the pressure-free stationary population
@@ -682,13 +564,11 @@ compatible with sustained output growth. Suppose, in addition, that the economy 
 admissible, saturated, asymptotically balanced declining path with $L_t\to0$ and
 $\epsilon_t\to\tilde\epsilon\in(0,\infty)$. With $\nu=0$, its limiting fertility must be
 \begin{align}
-\tilde n(R)=(1+\bar g_A)^{\frac{\mu\,(\zeta(R)-\zeta^\ast)}{1+\mu}},
-\qquad
-\zeta(R)\equiv\frac{\ln(1+\delta_BR)}{\ln(1+\bar g_A)}.
+\tilde n(R)=\left(\frac{1+\delta_BR}{1+g_y}\right)^{\frac{\mu}{1+\mu}}.
 \label{eq:n_tilde}
 \end{align}
 With $\nu>0$, clean progress vanishes as $L_t\to0$, and the corresponding limiting fertility is
-$\tilde n_0=(1+\bar g_A)^{-\mu\zeta^\ast/(1+\mu)}$.
+$\tilde n_0=(1+g_y)^{-\mu/(1+\mu)}$.
 \item[(iii)] With $\nu>0$, the same limiting balance for a declining path applies even when the
 strict inequality in (i) holds: $\delta_BRL_t^{\nu}\to0$ whenever $L_t\to0$, independently of clean
 progress at $L^\ast$. Local stability of the stationary population therefore does not rule out this
@@ -698,19 +578,17 @@ of a declining equilibrium path.
 The declining-path formulas require a finite positive $\tilde\epsilon$ satisfying
 $n(\tilde\epsilon)=\tilde n$, with $\alpha(\tilde\epsilon)>\Gamma$, and an interior solution along the
 path. They also require
-$\tilde n>(1+\bar g_A)^{(1-(1+\sigma)\theta)/(1-\theta)}$, the bound in
-\citet[Proposition~3]{STRULIK2024104943} above which idea growth saturates along a declining
-population. Existence of $\epsilon^\ast$ alone does not ensure these conditions. Declines along
+$\tilde n$ above the bound in \citet[Proposition~3]{STRULIK2024104943} above which idea growth
+saturates along a declining population (Appendix~\ref{app:model}). Existence of $\epsilon^\ast$ alone does not ensure these conditions. Declines along
 which habitat per capita tends to zero or infinity are not characterised by these formulas.
 \end{proposition}
 
 \begin{proof}
-At the saturated limit, with household parameters constant,
-$h_t\propto A_t^{\sigma\theta/(1-\theta)}$. Output therefore grows by
-$(1+\bar g_A)^{\zeta^\ast}\tilde n$, and pressure by this factor divided by the limiting growth
+At the saturated limit, output grows by $(1+g_y)\tilde n$, and pressure by this factor divided by the limiting growth
 factor of clean knowledge. For (i), at the pressure-free stationary state the local system in
 population, normalised human capital and pressure is triangular: its adjustment factors are
-$1-S$, $\theta$ and $(1+\bar g_A)^{\zeta^\ast}/[1+\delta_BR(L^\ast)^{\nu}]$.
+$1-S$, $\theta$ (for human capital normalised by its saturated trend, Appendix~\ref{app:model}) and
+$(1+g_y)/[1+\delta_BR(L^\ast)^{\nu}]$.
 All have modulus below one under the stated conditions. Idea growth converges to its ceiling
 by Proposition~\ref{prop:saturation}.
 
@@ -721,7 +599,7 @@ positive limiting habitat. For a declining path with $\epsilon_t\to\tilde\epsilo
 $E_t$ and $L_t$ shrink at the same limiting factor $\tilde n$, while $P_t\to\infty$.
 The large-pressure behaviour of $\mathcal Q$ implies
 $E_{t+1}/E_t\to(P_{t+1}/P_t)^{-\mu}$. With $\nu=0$, the balance
-$[(1+\bar g_A)^{\zeta^\ast}\tilde n/(1+\delta_BR)]^{-\mu}=\tilde n$ gives \eqref{eq:n_tilde}.
+$[(1+g_y)\tilde n/(1+\delta_BR)]^{-\mu}=\tilde n$ gives \eqref{eq:n_tilde}.
 With $\nu>0$, $L_t\to0$ implies $\delta_BRL_t^{\nu}\to0$, giving $\tilde n_0$.
 For (iii), this last limiting balance is independent of whether clean progress at $L^\ast$ exceeds
 $g_B^\ast$. It is a necessary asymptotic balance for such a decline, not a construction of a path
@@ -749,22 +627,15 @@ R^\ast(\tau_r)=\frac{g_B^\ast}{\delta_B}\left(\frac{\epsilon^\ast}{\bar E\,Q_\in
 $\partial\ln R^\ast/\partial\ln\epsilon^\ast=\nu$. Holding other determinants fixed, a lower taste
 for children or a higher cost requires more habitat per capita to restore replacement, reduces
 $L^\ast$, and raises the required research share if clean innovation has a population scale effect.
-\item[(c)] \emph{Neither instrument changes the saturated growth rate.} At the common stationary
-habitat $\epsilon^\ast$, the normalised income level satisfies
-\[
-\frac{y_t}{A_t^{\zeta^\ast}}\ \propto\ (1-R)(1-\tau_r-R)^{\theta/(1-\theta)}.
-\]
-Both instruments lower this normalised level while leaving \eqref{eq:limits_saturated} unchanged.
-An unconditional comparison of income levels also depends on the policy-induced paths of $A_t$.
+\item[(c)] \emph{Neither instrument changes the long-run growth rate.} Both leave $g_y$ unchanged
+and lower the trend-adjusted level of income per capita through the taxes that finance them
+(equation~\eqref{eq:norm_income} in Appendix~\ref{app:model}).
 \end{enumerate}
 \end{corollary}
 
 \begin{proof}
 Equation \eqref{eq:R_star} solves $\delta_BR(L^\ast)^{\nu}=g_B^\ast$ with \eqref{eq:L_star}; (a) and (b)
-follow by differentiation. For (c), $\alpha^\ast$ and $\phi^\ast$ are fixed by $\epsilon^\ast$.
-Combining $y_t=A_t^{\sigma}(1-R)h_t\ell(\alpha^\ast)$ with the normalised human-capital scaling in
-Proposition~\ref{prop:tax}(iii) gives the expression, since
-$\sigma+\sigma\theta/(1-\theta)=\zeta^\ast$. Proposition~\ref{prop:saturation} gives the growth rate.
+follow by differentiation. Part (c) follows from \eqref{eq:norm_income} and Proposition~\ref{prop:saturation}.
 \end{proof}
 
 The strict cases have distinct implications: a share above $R^\ast$ supports a locally stable
@@ -796,8 +667,8 @@ We adopt the calibration of \citet[Section~3.2]{STRULIK2024104943} for preferenc
 ideas: $\alpha_0=0.39$, $\gamma=0.26$, $\eta=0.07$, $\phi_0=0.138$, $\theta=0.83$, $\sigma=1$, $\omega=100$
 and $\vartheta=11$, so that $\Gamma=0.234$, $\alpha^\ast=(\phi_0+\Gamma)/(1-\phi_0)=0.432$ and fertility
 at $\alpha_0$ is $0.813$, a population decline of $0.69$ per cent a year with thirty-year generations.
-We set $\bar g_A=0.0975$ per generation, so that income per capita grows at $1.84$ per cent a year in the
-saturated limit, close to Strulik's benchmark. For this illustration the habitat acts through tastes
+We set the ceiling of idea growth to $\bar g_A=0.0975$ per generation, so that income per capita grows
+at $1.84$ per cent a year in the saturated limit (Appendix~\ref{app:model}), close to Strulik's benchmark. For this illustration the habitat acts through tastes
 alone, $\alpha(\epsilon)=\alpha_0\epsilon^{\xi}$, with $\xi$ chosen so that doubling habitat per capita
 restores replacement, $\xi=\ln(\alpha^\ast/\alpha_0)/\ln2=0.146$, which gives
 $\mathcal{K}(\alpha^\ast)=1.883$ and $S=0.275$. Habitat is $\bar E(1+r\tau_r)/(1+P/\bar P)$, so that
@@ -879,166 +750,29 @@ much at $\nu=1$.
 \subsection{Semi-endogenous clean knowledge}
 \label{sub:semiendog}
 The threshold in Proposition~\ref{prop:threshold} is a condition on policy because the baseline
-clean-growth rate is proportional to research effort. Consider instead
-$B_{t+1}-B_t=B_t^{1-\beta_c}(R_tH_t)^{\lambda_c}$, the counterpart of the iso-elastic ideas law.
-This alternative changes both the returns to accumulated clean knowledge and the research input:
-it uses effective labour $R_tH_t$, allowing human capital to raise researchers' productivity, whereas
-the baseline law uses the population scale $L_t^{\nu}$. The comparison therefore depends on both
-features of the technology.
-
-\begin{proposition}[Semi-endogenous clean knowledge]
-\label{prop:semiendog}
-Let $\beta_c,\lambda_c>0$, $k_c\equiv\lambda_c/\beta_c$, $(1+\sigma)\theta>1$, and maintain constant
-feasible policy with $R>0$ and interior household choices. Along an admissible saturated balanced
-path with positive stationary population, clean knowledge grows faster than output if
-$k_c\theta>1$ and more slowly if $k_c\theta<1$. Thus $k_c\theta>1$ is compatible with the
-pressure-free stationary habitat, whereas $k_c\theta<1$ rules out a positive stationary population
-with sustained saturated growth. At $k_c\theta=1$, equal growth rates leave a separate problem of
-joint equilibrium in levels; no existence claim is made for that boundary case.
-
-If $k_c\theta<1$ and $1+\mu(1-k_c)>0$, any admissible saturated, asymptotically balanced declining
-path with $\epsilon_t\to\tilde\epsilon\in(0,\infty)$ must have limiting fertility
-\[
-\ln\tilde n=-\frac{\mu\,\zeta^\ast\ln(1+\bar g_A)\,(1-k_c\theta)}{1+\mu(1-k_c)}.
-\]
-This formula requires $n(\tilde\epsilon)=\tilde n$, interior household choices,
-$\tilde n(1+\bar g_A)^{\sigma\theta/(1-\theta)}>1$ so that clean knowledge grows, and $\tilde n$
-above the saturation bound of Proposition~\ref{prop:threshold}. It does not establish existence
-or stability of the declining path.
-\end{proposition}
-
-\begin{proof}
-With constant $R$ and limiting household parameters, effective labour grows by
-$\tilde n(1+g_h)$. On a balanced path with positive clean growth, the accumulation equation implies
-$1+g_B=[\tilde n(1+g_h)]^{k_c}$. At the saturated limit,
-$1+g_h=(1+\bar g_A)^{\sigma\theta/(1-\theta)}$. At $\tilde n=1$, comparison with the output factor
-$(1+\bar g_A)^{\zeta^\ast}$ gives the strict cases according to whether $k_c\theta$ exceeds or
-falls below one. More generally, a positive stationary population requires bounded pressure and
-hence $B_t$ at least proportional to $Y_t$. If $k_c\theta<1$, the clean-growth rate would then
-satisfy
-\[
-g_{B,t}=\frac{(RH_t)^{\lambda_c}}{B_t^{\beta_c}}
-\ \le C A_t^{\beta_c\zeta^\ast(k_c\theta-1)}\to0
-\]
-for a finite positive constant $C$, contradicting $B_t$ keeping pace with exponentially growing
-output. At equality, growth-rate balance alone does not determine pressure, habitat or population.
-
-On a declining path with finite positive limiting habitat per capita, equating the limiting
-contractions of habitat and population gives
-$[(1+\bar g_A)^{\zeta^\ast}\tilde n/(1+g_B)]^{-\mu}=\tilde n$. Substitution yields the stated
-rate, which is below replacement when the denominator is positive. The remaining conditions ensure
-positive clean growth, saturation of general idea growth and a fertility rate attainable at an
-interior household solution.
-\end{proof}
-
-A permanent change in $R$ affects knowledge levels and transitions but not the strict growth-rate
-comparison, holding the technology fixed. At the equality case, levels also enter the stationary
-equilibrium conditions, so the role of $R$ cannot be decided from growth rates alone. If instead
-the semi-endogenous law used headcount, $(RL_t)^{\lambda_c}$, a stationary population would imply
-bounded research input and $g_{B,t}\to0$ for $\beta_c>0$. Clean knowledge could then not offset
-sustained exponential output growth. Human capital in the alternative research input is therefore
-essential to its possibility of decoupling at a stationary population.
-
-For an illustrative benchmark, we set $\lambda_c=\lambda=0.75$ and $\beta_c=\beta=2$, following
-the general-ideas calibration of \citet[Table~2, p.~3510]{jones22}, also used by
-\citet[Section~2.4]{STRULIK2024104943}. Here $\lambda$ is the input elasticity of idea production
-and $1-\beta$ its elasticity with respect to the existing stock of ideas. Thus $k_c=0.375$, below
-$1/\theta\simeq1.205$. These are maintained benchmarks for clean innovation, not estimates of its
-elasticities. They rule out a positive stationary population with sustained saturated growth in
-this alternative, regardless of the constant feasible research share. For $\mu$ from the calibrated
-$0.29$ to the illustrative $1$, the declining-path formula gives candidate population contractions
-of 9--21 per cent per generation. These rates permit positive clean growth and exceed the
-saturation bound of about $0.70$; their interpretation still requires an admissible path and a
-finite positive limiting habitat per capita. Whether policy can support population stabilisation
-therefore depends on the research input and technological returns, which require evidence on
-clean innovation itself.
+clean-growth rate is proportional to research effort. Appendix~\ref{app:model} replaces the baseline
+law with the semi-endogenous counterpart of the iso-elastic ideas law, in which accumulated clean
+knowledge has diminishing returns, with elasticity $1-\beta_c$, and research uses effective labour,
+with elasticity $\lambda_c$. A stationary population with sustained growth is then possible only if
+the returns to clean research are large relative to the returns to education, $\theta\lambda_c/\beta_c>1$
+(Proposition~\ref{prop:semiendog}). A permanent research share changes the level of clean knowledge
+but not this comparison. At the returns estimated for general ideas, $\lambda=0.75$ and $\beta=2$
+\citep[Table~2]{jones22}, the condition fails, so in this alternative no research share secures a
+stationary population with sustained growth. Whether policy can stabilise population therefore
+depends on the returns to clean innovation, on which evidence is still needed.
 
 \subsection{Crowding in tastes, quality in costs}
 \label{sub:split}
-So far one index, habitat per capita $\epsilon=Q/D$, moves both the taste for children and their cost.
-Sections~\ref{sub:prefs} and~\ref{sub:pollution} motivate examining a finer split: ideal-fertility
-gradients are estimated for crowding, while their pollution coefficients are imprecise. These
-results do not identify the channel through which quality acts. We therefore examine both the
-common index and an alternative in which quality acts through costs, letting quality enter tastes
-with weight $\iota\in[0,1]$,
-\begin{align}
-\alpha_t=\alpha\!\left(\frac{Q_t^{\iota}}{D_t}\right),
-\qquad
-\Phi_t=\Phi\!\left(\frac{Q_t}{D_t}\right),
-\label{eq:split}
-\end{align}
-where $\Phi$ is the full cost of a child of Corollary~\ref{cor:goods}. The common index of
-Section~\ref{sec:model} is $\iota=1$; $\iota=0$ lets crowding alone move tastes. Write
-$\xi\equiv\mathrm{d}\ln\alpha/\mathrm{d}\ln(Q^{\iota}/D)$ and $\chi\equiv-\mathrm{d}\ln\Phi/\mathrm{d}\ln(Q/D)$, as
-before.
-
-\begin{proposition}[Split habitat]
-\label{prop:split}
-Let land area $\bar E$ be fixed. At fixed quality $Q_\infty(\tau_r)$, restrict attention to a
-connected admissible domain with $\Phi<1$ and interior household choices. Maintain the monotonicity
-of tastes and costs, with at least one strict. Then:
-\begin{enumerate}
-\item[(i)] a stationary population $L^\ast$ solves
-$\alpha\big(Q_\infty^{\iota}\bar E/L^\ast\big)=\big[\Gamma+\Phi(Q_\infty\bar E/L^\ast)\big]/
-\big[1-\Phi(Q_\infty\bar E/L^\ast)\big]$; it exists if the difference of the two sides changes sign, and it
-is then unique;
-\item[(ii)] the feedback strength is $S^\ast\equiv-\mathrm{d}\ln n/\mathrm{d}\ln L$ at $L^\ast$,
-$S^\ast=\mathcal{K}(\alpha^\ast)\xi+\chi$. The fixed-quality population map is locally stable if
-$0<S^\ast<2$ and unstable if $S^\ast<0$ or $S^\ast>2$;
-\item[(iii)] a cleaner habitat raises the stationary population with elasticity
-\begin{align}
-\frac{\mathrm{d}\ln L^\ast}{\mathrm{d}\ln Q_\infty}=\frac{\iota\,\mathcal{K}(\alpha^\ast)\xi+\chi}{S^\ast},
-\label{eq:dLdQ}
-\end{align}
-which is one with the common index and $\chi/S^\ast$ when quality acts on costs only;
-\item[(iv)] Under $(1+\sigma)\theta>1$, $0<S^\ast<2$ and the maintained interior equilibrium
-conditions, the local pressure-free stability result in Proposition~\ref{prop:threshold}(i) holds
-with this $L^\ast(\tau_r)$. Its threshold is
-$R^\ast(\tau_r)=(g_B^\ast/\delta_B)L^\ast(\tau_r)^{-\nu}$, rising as $L^\ast$ falls when $\nu>0$;
-a feasible policy above it requires $R^\ast<1-\tau_r$. Neither instrument changes the saturated
-growth rate along this stationary path. The remediation derivative becomes
-\begin{align*}
-\frac{\partial\ln R^\ast}{\partial\tau_r}=-\nu\,\frac{\iota\,\mathcal{K}(\alpha^\ast)\xi+\chi}{S^\ast}\,
-\frac{Q_\infty'(\tau_r)}{Q_\infty(\tau_r)}.
-\end{align*}
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-By \eqref{eq:sol_n_hab} and \eqref{eq:S_def}, $\mathrm{d}\ln n=\mathcal{K}(\alpha)\xi\,
-\mathrm{d}\ln(Q^{\iota}/D)+\chi\,\mathrm{d}\ln(Q/D)=(\iota\mathcal{K}\xi+\chi)\,\mathrm{d}\ln Q-S\,\mathrm{d}\ln L$.
-Fertility therefore falls in $L$ at given quality, which gives (i), and the population map
-$L_{t+1}=L_tn(L_t)$ has slope $1-S^\ast$ at $L^\ast$, which gives (ii). Setting $\mathrm{d}\ln n=0$ gives (iii).
-For (iv), the local pressure-free argument in Proposition~\ref{prop:threshold}(i) applies with
-population adjustment factor $1-S^\ast$. The threshold follows from
-$\delta_BR(L^\ast)^{\nu}=g_B^\ast$, and its derivative from (iii). At a positive stationary
-population, the household parameters converge to constants; the human-capital recursion and the
-bounded ideas law therefore give the same saturated growth rate. This local argument does not
-establish the declining regime considered in Proposition~\ref{prop:threshold}(iii).
-\end{proof}
-
-The split changes one thing that matters. With the common index, a cleaner environment is converted
-one for one into population; when quality acts on costs only, it is converted in proportion
-$\chi/S^\ast$, between two-fifths and a half at our estimates ($0.46$ at the calibrated $\hat S$, about
-$0.4$ at the countries' own stationary points in Section~\ref{sec:quant}), and the rest raises habitat per capita and fertility
-along the way. Remediation is then a weaker route to a larger population and a weaker substitute for clean
-research. The calibration, however, offsets most of the difference for everything else. The pollution
-coefficient of Section~\ref{sub:pollution} measures the response of fertility to the pollution load
-relative to its response to density, which by the calculation in the proof identifies
-$e_Q(\iota\mathcal{K}\xi+\chi)/S$ rather than $e_Q$ alone. Calibrated to that reduced form, a smaller
-$\iota$ implies a larger $e_Q$, and the effect of ending pollution on the stationary population is
-nearly unchanged. Section~\ref{sec:quant} reports both cases. With $\iota<1$, existence and the
-rate of a declining regime depend on the separate taste and cost functions; neither follows from
-Proposition~\ref{prop:threshold}(ii)--(iii). We do not characterise those regimes here.
-
-The normalised-income comparison in Corollary~\ref{cor:threshold}(c) also changes. When $\iota<1$,
-remediation can change the stationary taste for children. With time costs alone,
-\[
-\frac{y_t}{A_t^{\zeta^\ast}}\ \propto
-(1-R)(1-\tau_r-R)^{\theta/(1-\theta)}(1+\alpha^\ast)^{-(1+\eta)/(1-\theta)}.
-\]
-A remediation tax that lowers $\alpha^\ast$ raises the last factor, so even its effect on normalised
-income has no definite sign. Comparing actual income levels also requires the paths of $A_t$.
+Sections~\ref{sub:prefs} and~\ref{sub:pollution} motivate an alternative to the common habitat
+index, in which crowding moves both tastes and costs but environmental quality acts on the cost of
+children only. Appendix~\ref{app:model} nests the two cases with a weight $\iota\in[0,1]$ on quality
+in tastes: $\iota=1$ is the common index and $\iota=0$ lets quality act through costs alone
+(Proposition~\ref{prop:split}). The stationary population and the clean-research threshold carry
+over. A cleaner environment, however, then raises the stationary population by only a fraction
+$\chi/S$ of the gain in quality, between two-fifths and a half at our estimates, rather than one for
+one, so remediation is a weaker route to a larger population and a weaker substitute for clean
+research. Calibrated to the same reduced-form pollution coefficient, the effect of ending pollution
+on the stationary population is nearly unchanged. Section~\ref{sec:quant} reports both cases.
 
 \section{Empirical evidence on the habitat--fertility link}
 \label{sec:empirics}
@@ -2059,12 +1793,12 @@ The model has two policy instruments, and Corollary~\ref{cor:threshold} assigns 
 Clean research decides whether population settles at all; remediation decides, given that it settles, at
 what level. Without a scale effect the division is complete. Both roles presume the baseline clean-innovation technology. Under the alternative
 semi-endogenous law using effective labour, neither instrument secures a positive stationary
-population with sustained saturated growth at the benchmark $k_c\theta<1$
+population with sustained saturated growth at the benchmark returns to research
 (Proposition~\ref{prop:semiendog}). With a scale effect, remediation also supports
 decoupling, because the larger population it sustains does more clean research, but the effect is
 weak: with $r=2$ and $\nu=0.5$, remediation would be the cheaper route across the threshold only if the
 threshold share exceeded the whole labour force. Along the saturated stationary-population path, neither instrument changes the growth rate.
-With the common habitat index, both lower normalised income $y_t/A_t^{\zeta^\ast}$.
+With the common habitat index, both lower trend-adjusted income \eqref{eq:norm_income}.
 Clean research withdraws labour from production, and both instruments reduce the after-tax income
 available for education. Holding stationary household parameters fixed, the elasticity of
 normalised human capital with respect to the after-tax share is
@@ -2158,8 +1892,9 @@ Italy, and a few per cent in Korea. A larger pollution elasticity would raise th
 These conclusions depend on how clean knowledge is produced. With clean progress proportional to research
 effort, a stationary population is a policy outcome, and the thresholds above say what it takes. In the semi-endogenous alternative, research uses effective labour and knowledge accumulation has
 diminishing returns to its own stock. The strict growth-rate comparison then depends on
-$k_c\theta$, which a permanent research share cannot change. The benchmark calibration borrowed
-from general idea production has $k_c\theta<1$, ruling out a positive stationary population with
+the returns to clean research relative to the returns to education, which a permanent research share
+cannot change. The benchmark calibration borrowed from general idea production makes those returns
+too low, ruling out a positive stationary population with
 sustained saturated growth in that alternative (Proposition~\ref{prop:semiendog}). These benchmark
 elasticities are not estimates for clean innovation. Evidence on both its research input and its
 returns is needed to assess which specification is appropriate.
@@ -2180,6 +1915,345 @@ dynamics that the cross-section can only suggest.
 }
 \appendix {\Large Appendix}
 \setcounter{table}{0}\renewcommand{\thetable}{\Alph{section}.\arabic{table}}
+% ============================================================
+\section{Model details}
+\label{app:model}
+This appendix sets out the parts of the model that the main text summarises: the ideas law and the
+long-run growth rate, goods costs of children, the within-period equilibrium, semi-endogenous clean
+knowledge, and the split habitat.
+
+\subsection{Ideas, human capital and the long-run growth rate}
+\label{app:saturation}
+Output is \eqref{eq:Y_hab}, so that the wage per unit of human capital is $w_t=A_t^{\sigma}$. The
+stock of ideas follows the bounded law of \citet{STRULIK2024104943}, driven by effective labour in production,
+\begin{align}
+A_{t+1}=(1+g_{A,t})A_t,
+\qquad
+g_{A,t}=\frac{\bar g_A}{1+\omega\exp\!\left(-(1-R_t)H_t/A_t\right)},
+\qquad \bar g_A>0,\ \omega>0,
+\label{eq:gA_logistic}
+\end{align}
+which, as Strulik notes, implements a learning-by-doing assumption. Idea growth lies between the
+positive lower bound $\underline g_A=\bar g_A/(1+\omega)$ and the ceiling $\bar g_A$; it converges to
+the ceiling when $(1-R_t)H_t/A_t\to\infty$. Proposition~\ref{prop:saturation} establishes conditions
+for this convergence.\footnote{With the
+iso-elastic law of \citet{jones22}, $A_{t+1}-A_t=A_t^{1-\beta}H_t^{\lambda}$, the steady state with a
+declining population exists but, as \citet[Section~2.5]{STRULIK2024104943} shows, is not
+asymptotically stable. We use the bounded law throughout.}
+
+With a positive stationary population, what matters for the ideas law is the ratio of effective labour
+to knowledge. Along a path with constant growth rates, \eqref{eq:h_tax_dyn} implies
+$1+g_h=(1+g_A)^{\sigma\theta/(1-\theta)}$, so that $H_t/A_t$ drifts at the rate
+$(1+g_A)^{\sigma\theta/(1-\theta)-1}$.
+
+\begin{proposition}[Saturation]
+\label{prop:saturation}
+Maintain constant feasible policy and an interior household solution. Let $L_t\to L^\ast>0$ and
+$\alpha_t\to\alpha^\ast>\Gamma$. If $(1+\sigma)\theta>1$, then $H_t/A_t\to\infty$
+and $g_{A,t}\to\bar g_A$, and income per capita grows at
+\begin{align}
+1+g_y=(1+\bar g_A)^{\zeta^\ast},
+\qquad \zeta^\ast\equiv\frac{\sigma}{1-\theta}.
+\label{eq:gy_formula}
+\end{align}
+If $(1+\sigma)\theta<1$, idea growth converges to its lower bound $\underline g_A$.
+The boundary case $(1+\sigma)\theta=1$ is not characterised here.
+\end{proposition}
+
+\begin{proof}
+Write $a_t=\ln A_t$, $x_t=\ln h_t$ and $z_t=x_t-a_t$. Since $L_t\to L^\ast>0$,
+$n_t\to1$; together with $\alpha_t\to\alpha^\ast>\Gamma$, the household solution implies that
+$\phi_t$, $q^\circ_t$, $s_t$ and $\ell_t$ converge to positive constants. Thus
+$z_{t+1}=c_t+\theta z_t+[(1+\sigma)\theta-1]a_t-\ln(1+g_{A,t})$, where $c_t$ converges to a finite
+constant. Since $g_{A,t}\ge\underline g_A>0$, $a_t\to\infty$, and since $0<\theta<1$, the sign of
+$(1+\sigma)\theta-1$ decides whether $z_t$ diverges to plus or minus infinity. As
+$H_t/A_t=\ell_tL_t\exp(z_t)$, applying \eqref{eq:gA_logistic} gives the limits. The human-capital
+recursion then gives \eqref{eq:gy_formula}.
+\end{proof}
+
+\begin{remark}[The lower bound governs transitions]
+\label{rem:transition}
+Proposition~\ref{prop:saturation} is asymptotic. Along the transition $H_t/A_t$ may first fall for many
+generations, so that $g_{A,t}$ stays close to its lower bound for a long time. Under
+$(1+\sigma)\theta>1$, the upper bound governs the stationary-population limit. In this regime,
+long-run growth is set by the ceiling $\bar g_A$, which we calibrate, and is the same
+whether population is stationary or declines slowly enough for idea growth to saturate
+(Proposition~\ref{prop:threshold}). What the habitat mechanism determines is whether
+population settles, at what level, and what that requires of clean technology.
+\end{remark}
+
+Along a declining population, idea growth also saturates if fertility stays above
+$(1+\bar g_A)^{(1-(1+\sigma)\theta)/(1-\theta)}$ \citep[Proposition~3]{STRULIK2024104943}. This bound
+enters the declining-path results of Propositions~\ref{prop:threshold} and~\ref{prop:semiendog}.
+
+\subsection{Goods costs of children}
+\begin{corollary}[Goods costs]
+\label{cor:goods}
+If each child also requires goods worth $\kappa_t=k(\epsilon_t)W_t$, with $k(\epsilon)\ge0$ and
+$k'(\epsilon)\le0$, fertility is $n_t=(\alpha_t-\Gamma)/[(1+\alpha_t)\Phi(\epsilon_t)]$, where
+$\Phi\equiv\phi+k$ is the full cost of a child as a share of after-tax full income. The fertility
+elasticity uses $\chi_\Phi\equiv-\mathrm{d}\ln\Phi/\mathrm{d}\ln\epsilon$ in place of $\chi$.
+The stationary-habitat and clean-research-threshold results extend with $\phi$ replaced by $\Phi$,
+subject to the corresponding existence, interiority and stability conditions. In particular,
+replacement fertility requires $\Phi(\epsilon^\ast)<1$. Labour supply also depends on the composition
+of child costs:
+\[
+\ell_t=\frac{1+\gamma\theta+
+\dfrac{k(\epsilon_t)}{\Phi(\epsilon_t)}(\alpha_t-\Gamma)}{1+\alpha_t}.
+\]
+Appendix~\ref{app:budget} derives this expression and the expenditure-share restrictions.
+\end{corollary}
+
+A goods cost, unlike a time cost, moves labour supply, and with it the fixed point
+\eqref{eq:alpha_fixed_point} below; Appendix~\ref{app:budget} uses the distinction,
+and the invariance of expenditure shares to every cost, to separate tastes from costs in budget data.
+
+\subsection{Within-period equilibrium}
+\label{app:within}
+We now return to the baseline with time costs only, $k=0$. The goods-cost extension changes labour
+supply and requires the corresponding modification of the fixed point and its comparative statics.
+Output depends on the taste for children through labour supply, and habitat depends on output, so the
+taste for children solves the fixed point
+\begin{align}
+\alpha_t=\alpha\!\left(\frac{\bar E\,\mathcal{Q}\big(A_t^{\sigma}(1-R)h_t\ell(\alpha_t)L_t/B_t;\tau_r\big)}{L_t}\right).
+\label{eq:alpha_fixed_point}
+\end{align}
+Because $\ell$ does not depend on $\phi$, the time cost does not enter \eqref{eq:alpha_fixed_point};
+it is determined residually as $\phi_t=\phi(\epsilon_t)$. For each state visited by the economy, we
+assume that the fixed point admits an interior solution with $\alpha_t>\Gamma$. Since $\ell'<0$,
+$\mathcal{Q}_P<0$ and $\alpha'\ge0$, the right-hand side is non-decreasing in $\alpha_t$. We further
+require its slope at the solution to be below one, so that
+$J_t\equiv1-\alpha'(\epsilon_t)\,\bar E\,\mathcal{Q}_P\,A_t^{\sigma}(1-R)h_t\ell'(\alpha_t)/B_t>0$.
+This slope condition establishes local uniqueness and permits implicit differentiation; existence
+is maintained separately. The following comparative statics hold on this interior equilibrium branch.
+
+\begin{proposition}[Within-period effects and human-capital scaling]
+\label{prop:tax}
+\begin{enumerate}
+\item[(i)] A more productive or better educated population raises the pressure on the habitat, and a
+larger one also crowds it; each lowers habitat per capita and fertility and does not raise the taste for
+children. A larger stock of clean knowledge has the opposite effects.
+\item[(ii)] Remediation raises habitat per capita and fertility:
+\begin{align}
+\frac{\partial\ln n_t}{\partial\tau_r}=\big[\mathcal{K}(\alpha_t)\,\xi+\chi\big]\,
+\frac{\partial\ln\epsilon_t}{\partial\tau_r},
+\qquad
+\frac{\partial\ln\epsilon_t}{\partial\tau_r}=\frac{\mathcal{Q}_{\tau_r}}{\mathcal{Q}\,J_t}>0 .
+\label{eq:dn_dtau}
+\end{align}
+\item[(iii)] Holding the current state $(A_t,h_t,L_t,B_t)$ fixed, clean research lowers income per
+capita, and remediation does not raise it, lowering it when $\alpha'>0$ through labour supply.
+Both policies lower the human capital of the next generation. Along a saturated growth path with
+stationary population, holding the stationary household parameters fixed, the normalised
+human-capital level $h_t/A_t^{\sigma\theta/(1-\theta)}$ is proportional to
+$(1-\tau_r-R)^{\theta/(1-\theta)}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Parts (i) and (ii) follow from the implicit function theorem applied to \eqref{eq:alpha_fixed_point}
+and from \eqref{eq:S_def}. For (iii), $y_t=A_t^{\sigma}(1-R)h_t\ell(\alpha_t)$. Remediation raises
+$\alpha_t$ when $\alpha'>0$ and leaves it unchanged otherwise, while $\ell'<0$. An increase in $R$
+also raises current habitat by withdrawing labour from production:
+$\partial\ln\epsilon_t/\partial R=-P_t\mathcal{Q}_P/[(1-R)\mathcal{Q}J_t]>0$.
+Thus clean research lowers current output per capita both directly and, when $\alpha'>0$, through
+labour supply. Both policies reduce $1-\tau$ and weakly reduce $q^\circ(\alpha_t,\phi_t)$ and $s_t$
+through the habitat response, so
+$h_{t+1}=\vartheta\big((1-\tau)q^\circ A_t^{\sigma}h_t\big)^{\theta}s_t^{\eta}$ falls.
+
+For the asymptotic scaling, let $a=\sigma\theta/(1-\theta)$ and $z_t=h_t/A_t^a$. On the saturated
+path with constant $\alpha$ and $\phi$, the normalised human-capital recursion is
+\[
+z_{t+1}=\vartheta(q^\circ)^{\theta}s^{\eta}(1-\tau)^{\theta}
+(1+\bar g_A)^{-a}z_t^{\theta}.
+\]
+Since $0<\theta<1$, its positive fixed point is proportional to
+$(1-\tau)^{\theta/(1-\theta)}$. This is the financing effect conditional on stationary household
+parameters; the level of $A_t$ can also differ across policy transitions.
+\end{proof}
+
+Given $\alpha_t$, the economy evolves according to \eqref{eq:Llaw_hab}, \eqref{eq:gA_logistic},
+\eqref{eq:B_law} and
+\begin{align}
+h_{t+1}=\vartheta\big((1-\tau)\,q^\circ(\alpha_t,\phi_t)\,A_t^{\sigma}h_t\big)^{\theta}s_t^{\eta}.
+\label{eq:h_tax_dyn}
+\end{align}
+
+At the common stationary habitat $\epsilon^\ast$ of Proposition~\ref{prop:threshold}, $\alpha^\ast$
+and $\phi^\ast$ are fixed. Combining $y_t=A_t^{\sigma}(1-R)h_t\ell(\alpha^\ast)$ with part (iii), and
+using $\sigma+\sigma\theta/(1-\theta)=\zeta^\ast$, gives
+\begin{align}
+\frac{y_t}{A_t^{\zeta^\ast}}\ \propto\ (1-R)(1-\tau_r-R)^{\theta/(1-\theta)}.
+\label{eq:norm_income}
+\end{align}
+Both instruments lower this normalised level while leaving the growth rate \eqref{eq:gy_formula}
+unchanged. An unconditional comparison of income levels also depends on the policy-induced paths of
+$A_t$.
+
+\subsection{Semi-endogenous clean knowledge}
+\label{app:semiendog}
+The threshold in Proposition~\ref{prop:threshold} is a condition on policy because the baseline
+clean-growth rate is proportional to research effort. Consider instead
+$B_{t+1}-B_t=B_t^{1-\beta_c}(R_tH_t)^{\lambda_c}$, the counterpart of the iso-elastic ideas law.
+This alternative changes both the returns to accumulated clean knowledge and the research input:
+it uses effective labour $R_tH_t$, allowing human capital to raise researchers' productivity, whereas
+the baseline law uses the population scale $L_t^{\nu}$. The comparison therefore depends on both
+features of the technology.
+
+\begin{proposition}[Semi-endogenous clean knowledge]
+\label{prop:semiendog}
+Let $\beta_c,\lambda_c>0$, $k_c\equiv\lambda_c/\beta_c$, $(1+\sigma)\theta>1$, and maintain constant
+feasible policy with $R>0$ and interior household choices. Along an admissible saturated balanced
+path with positive stationary population, clean knowledge grows faster than output if
+$k_c\theta>1$ and more slowly if $k_c\theta<1$. Thus $k_c\theta>1$ is compatible with the
+pressure-free stationary habitat, whereas $k_c\theta<1$ rules out a positive stationary population
+with sustained saturated growth. At $k_c\theta=1$, equal growth rates leave a separate problem of
+joint equilibrium in levels; no existence claim is made for that boundary case.
+
+If $k_c\theta<1$ and $1+\mu(1-k_c)>0$, any admissible saturated, asymptotically balanced declining
+path with $\epsilon_t\to\tilde\epsilon\in(0,\infty)$ must have limiting fertility
+\[
+\ln\tilde n=-\frac{\mu\,\zeta^\ast\ln(1+\bar g_A)\,(1-k_c\theta)}{1+\mu(1-k_c)}.
+\]
+This formula requires $n(\tilde\epsilon)=\tilde n$, interior household choices,
+$\tilde n(1+\bar g_A)^{\sigma\theta/(1-\theta)}>1$ so that clean knowledge grows, and $\tilde n$
+above the saturation bound of Proposition~\ref{prop:threshold}. It does not establish existence
+or stability of the declining path.
+\end{proposition}
+
+\begin{proof}
+With constant $R$ and limiting household parameters, effective labour grows by
+$\tilde n(1+g_h)$. On a balanced path with positive clean growth, the accumulation equation implies
+$1+g_B=[\tilde n(1+g_h)]^{k_c}$. At the saturated limit,
+$1+g_h=(1+\bar g_A)^{\sigma\theta/(1-\theta)}$. At $\tilde n=1$, comparison with the output factor
+$(1+\bar g_A)^{\zeta^\ast}$ gives the strict cases according to whether $k_c\theta$ exceeds or
+falls below one. More generally, a positive stationary population requires bounded pressure and
+hence $B_t$ at least proportional to $Y_t$. If $k_c\theta<1$, the clean-growth rate would then
+satisfy
+\[
+g_{B,t}=\frac{(RH_t)^{\lambda_c}}{B_t^{\beta_c}}
+\ \le C A_t^{\beta_c\zeta^\ast(k_c\theta-1)}\to0
+\]
+for a finite positive constant $C$, contradicting $B_t$ keeping pace with exponentially growing
+output. At equality, growth-rate balance alone does not determine pressure, habitat or population.
+
+On a declining path with finite positive limiting habitat per capita, equating the limiting
+contractions of habitat and population gives
+$[(1+\bar g_A)^{\zeta^\ast}\tilde n/(1+g_B)]^{-\mu}=\tilde n$. Substitution yields the stated
+rate, which is below replacement when the denominator is positive. The remaining conditions ensure
+positive clean growth, saturation of general idea growth and a fertility rate attainable at an
+interior household solution.
+\end{proof}
+
+A permanent change in $R$ affects knowledge levels and transitions but not the strict growth-rate
+comparison, holding the technology fixed. At the equality case, levels also enter the stationary
+equilibrium conditions, so the role of $R$ cannot be decided from growth rates alone. If instead
+the semi-endogenous law used headcount, $(RL_t)^{\lambda_c}$, a stationary population would imply
+bounded research input and $g_{B,t}\to0$ for $\beta_c>0$. Clean knowledge could then not offset
+sustained exponential output growth. Human capital in the alternative research input is therefore
+essential to its possibility of decoupling at a stationary population.
+
+For an illustrative benchmark, we set $\lambda_c=\lambda=0.75$ and $\beta_c=\beta=2$, following
+the general-ideas calibration of \citet[Table~2, p.~3510]{jones22}, also used by
+\citet[Section~2.4]{STRULIK2024104943}. Here $\lambda$ is the input elasticity of idea production
+and $1-\beta$ its elasticity with respect to the existing stock of ideas. Thus $k_c=0.375$, below
+$1/\theta\simeq1.205$. These are maintained benchmarks for clean innovation, not estimates of its
+elasticities. They rule out a positive stationary population with sustained saturated growth in
+this alternative, regardless of the constant feasible research share. For $\mu$ from the calibrated
+$0.29$ to the illustrative $1$, the declining-path formula gives candidate population contractions
+of 9--21 per cent per generation. These rates permit positive clean growth and exceed the
+saturation bound of about $0.70$; their interpretation still requires an admissible path and a
+finite positive limiting habitat per capita. Whether policy can support population stabilisation
+therefore depends on the research input and technological returns, which require evidence on
+clean innovation itself.
+
+\subsection{Crowding in tastes, quality in costs}
+\label{app:split}
+So far one index, habitat per capita $\epsilon=Q/D$, moves both the taste for children and their cost.
+Sections~\ref{sub:prefs} and~\ref{sub:pollution} motivate examining a finer split: ideal-fertility
+gradients are estimated for crowding, while their pollution coefficients are imprecise. These
+results do not identify the channel through which quality acts. We therefore examine both the
+common index and an alternative in which quality acts through costs, letting quality enter tastes
+with weight $\iota\in[0,1]$,
+\begin{align}
+\alpha_t=\alpha\!\left(\frac{Q_t^{\iota}}{D_t}\right),
+\qquad
+\Phi_t=\Phi\!\left(\frac{Q_t}{D_t}\right),
+\label{eq:split}
+\end{align}
+where $\Phi$ is the full cost of a child of Corollary~\ref{cor:goods}. The common index of
+Section~\ref{sec:model} is $\iota=1$; $\iota=0$ lets crowding alone move tastes. Write
+$\xi\equiv\mathrm{d}\ln\alpha/\mathrm{d}\ln(Q^{\iota}/D)$ and $\chi\equiv-\mathrm{d}\ln\Phi/\mathrm{d}\ln(Q/D)$, as
+before.
+
+\begin{proposition}[Split habitat]
+\label{prop:split}
+Let land area $\bar E$ be fixed. At fixed quality $Q_\infty(\tau_r)$, restrict attention to a
+connected admissible domain with $\Phi<1$ and interior household choices. Maintain the monotonicity
+of tastes and costs, with at least one strict. Then:
+\begin{enumerate}
+\item[(i)] a stationary population $L^\ast$ solves
+$\alpha\big(Q_\infty^{\iota}\bar E/L^\ast\big)=\big[\Gamma+\Phi(Q_\infty\bar E/L^\ast)\big]/
+\big[1-\Phi(Q_\infty\bar E/L^\ast)\big]$; it exists if the difference of the two sides changes sign, and it
+is then unique;
+\item[(ii)] the feedback strength is $S^\ast\equiv-\mathrm{d}\ln n/\mathrm{d}\ln L$ at $L^\ast$,
+$S^\ast=\mathcal{K}(\alpha^\ast)\xi+\chi$. The fixed-quality population map is locally stable if
+$0<S^\ast<2$ and unstable if $S^\ast<0$ or $S^\ast>2$;
+\item[(iii)] a cleaner habitat raises the stationary population with elasticity
+\begin{align}
+\frac{\mathrm{d}\ln L^\ast}{\mathrm{d}\ln Q_\infty}=\frac{\iota\,\mathcal{K}(\alpha^\ast)\xi+\chi}{S^\ast},
+\label{eq:dLdQ}
+\end{align}
+which is one with the common index and $\chi/S^\ast$ when quality acts on costs only;
+\item[(iv)] Under $(1+\sigma)\theta>1$, $0<S^\ast<2$ and the maintained interior equilibrium
+conditions, the local pressure-free stability result in Proposition~\ref{prop:threshold}(i) holds
+with this $L^\ast(\tau_r)$. Its threshold is
+$R^\ast(\tau_r)=(g_B^\ast/\delta_B)L^\ast(\tau_r)^{-\nu}$, rising as $L^\ast$ falls when $\nu>0$;
+a feasible policy above it requires $R^\ast<1-\tau_r$. Neither instrument changes the saturated
+growth rate along this stationary path. The remediation derivative becomes
+\begin{align*}
+\frac{\partial\ln R^\ast}{\partial\tau_r}=-\nu\,\frac{\iota\,\mathcal{K}(\alpha^\ast)\xi+\chi}{S^\ast}\,
+\frac{Q_\infty'(\tau_r)}{Q_\infty(\tau_r)}.
+\end{align*}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:sol_n_hab} and \eqref{eq:S_def}, $\mathrm{d}\ln n=\mathcal{K}(\alpha)\xi\,
+\mathrm{d}\ln(Q^{\iota}/D)+\chi\,\mathrm{d}\ln(Q/D)=(\iota\mathcal{K}\xi+\chi)\,\mathrm{d}\ln Q-S\,\mathrm{d}\ln L$.
+Fertility therefore falls in $L$ at given quality, which gives (i), and the population map
+$L_{t+1}=L_tn(L_t)$ has slope $1-S^\ast$ at $L^\ast$, which gives (ii). Setting $\mathrm{d}\ln n=0$ gives (iii).
+For (iv), the local pressure-free argument in Proposition~\ref{prop:threshold}(i) applies with
+population adjustment factor $1-S^\ast$. The threshold follows from
+$\delta_BR(L^\ast)^{\nu}=g_B^\ast$, and its derivative from (iii). At a positive stationary
+population, the household parameters converge to constants; the human-capital recursion and the
+bounded ideas law therefore give the same saturated growth rate. This local argument does not
+establish the declining regime considered in Proposition~\ref{prop:threshold}(iii).
+\end{proof}
+
+The split changes one thing that matters. With the common index, a cleaner environment is converted
+one for one into population; when quality acts on costs only, it is converted in proportion
+$\chi/S^\ast$, between two-fifths and a half at our estimates ($0.46$ at the calibrated $\hat S$, about
+$0.4$ at the countries' own stationary points in Section~\ref{sec:quant}), and the rest raises habitat per capita and fertility
+along the way. Remediation is then a weaker route to a larger population and a weaker substitute for clean
+research. The calibration, however, offsets most of the difference for everything else. The pollution
+coefficient of Section~\ref{sub:pollution} measures the response of fertility to the pollution load
+relative to its response to density, which by the calculation in the proof identifies
+$e_Q(\iota\mathcal{K}\xi+\chi)/S$ rather than $e_Q$ alone. Calibrated to that reduced form, a smaller
+$\iota$ implies a larger $e_Q$, and the effect of ending pollution on the stationary population is
+nearly unchanged. Section~\ref{sec:quant} reports both cases. With $\iota<1$, existence and the
+rate of a declining regime depend on the separate taste and cost functions; neither follows from
+Proposition~\ref{prop:threshold}(ii)--(iii). We do not characterise those regimes here.
+
+The normalised-income comparison in Corollary~\ref{cor:threshold}(c) also changes. When $\iota<1$,
+remediation can change the stationary taste for children. With time costs alone,
+\[
+\frac{y_t}{A_t^{\zeta^\ast}}\ \propto
+(1-R)(1-\tau_r-R)^{\theta/(1-\theta)}(1+\alpha^\ast)^{-(1+\eta)/(1-\theta)}.
+\]
+A remediation tax that lowers $\alpha^\ast$ raises the last factor, so even its effect on normalised
+income has no definite sign. Comparing actual income levels also requires the paths of $A_t$.
+
 % ============================================================
 \section{Separating tastes from costs through household budgets}
 \label{app:budget}

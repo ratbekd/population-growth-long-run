@@ -810,7 +810,7 @@ Section~\ref{sub:caveats} collects the limits of the empirical interpretation.
 \label{sub:data}
 %% -------------------------------------------------------------
 
-Our source is the World Values Survey trend file 1981--2022, version 5.0, which pools seven waves and
+Our source is the World Values Survey trend file 1981--2022, version 5.0 \citep{wvs2022trend}, which pools seven waves and
 $443{,}488$ respondents.\footnote{See \url{https://www.worldvaluessurvey.org/WVSEVStrend.jsp}.
 Wave coverage is documented in the Common EVS/WVS Dictionary, which we use below; several items
 are not fielded in every wave.} Habitat is proxied by \texttt{X049}, an eight-category measure of
@@ -829,7 +829,7 @@ overlap in waves 2, 3 and 4: $99{,}126$ respondents in 52 countries and 78 count
 in 100 countries and 232 country--waves once \texttt{X049} is also required. The ideal-fertility
 measure is therefore confined to a historical window while realised fertility is not, which is one
 reason we build the inversion-based calibration target of Section~\ref{sub:xi} on \texttt{X011}. The main pooled comparison and joint decomposition use WVS version 5.0 and the EVS trend file
-ZA7503, version 3.0.0. Valid ideal-family-size codes 0--10 are retained before capping at five;
+ZA7503, version 3.0.0 \citep{evs2022trend}. Valid ideal-family-size codes 0--10 are retained before capping at five;
 code 10 denotes ten or more children. This corrects the earlier exclusion of codes 9 and 10.
 The updated pooled sample and joint-bootstrap results are reported in Section~\ref{sub:prefs}.
 Other estimates retained from earlier runs are explicitly identified in the table notes; they
@@ -848,11 +848,11 @@ checks using alternative caps and parametric models for censoring.
 The WVS carries neither education expenditure nor hours worked, so it cannot support the tests of
 Appendix~\ref{sub:ltest}; what it can deliver is the gradient of Section~\ref{sub:gradient} and the
 inversion-based estimates of Section~\ref{sub:xi}. The test
-on labour supply uses the US General Social Survey cumulative file, 1972--2024, which records
+on labour supply uses the US General Social Survey cumulative file, 1972--2024 \citep{gss2026}, which records
 children ever born, the ideal number of children, size of place of residence and hours worked last
 week; sampling-design variables are available from 1975 and size of place to 2022, which gives
 $37{,}678$ respondents aged 25--54. The expenditure-share test requires budget data, for which we use the Interview Survey of
-the US Consumer Expenditure Survey, data releases 2000--2025.
+the US Consumer Expenditure Survey, data releases 2000--2025 \citep{bls_cex}.
 
 %% -------------------------------------------------------------
 \subsection{Motivating fact: the settlement-size gradient}
@@ -1035,7 +1035,7 @@ The difference reflects nonlinear aggregation and is another reason to distingui
 gradients from derivatives at a specified stationary point.
 
 \paragraph{A country--year panel.}
-The UN World Population Prospects 2024 provide a check that needs no assumption about $\varrho$,
+The UN World Population Prospects 2024 \citep{unwpp2024} provide a check that needs no assumption about $\varrho$,
 because national population density is observed directly. For 161 countries with at least one
 million inhabitants over 1950--2023 we apply the inversion to $n=\text{TFR}/2.1$ and regress
 $\ln\hat\alpha$ on $\ln(1/\text{density})$. The slope is $0.059$ (s.e.\ $0.017$) in the 2023
@@ -1236,7 +1236,7 @@ social norms and later residential choices. The data cannot distinguish these ex
 
 \paragraph{National habitat per capita.}
 The model's habitat is economy-wide, $\epsilon_t=E_t/L_t$, whereas settlement measures are local.
-Merging WVS and EVS responses with UN population density and World Bank GDP allows both to enter
+Merging WVS and EVS responses with UN population density and World Bank GDP \citep{wdi_gdp} allows both to enter
 the regression. The historical pooled ideal-fertility sample covers 79 countries, eleven observed only in
 the EVS. In Panel~C of Table~\ref{tab:prefs}, the national habitat coefficient is $0.039$
 (s.e.\ $0.011$), controlling for income. It is similar with continent effects and in the
@@ -1353,7 +1353,7 @@ that response, as in the local identity \eqref{eq:xi_bound}. Locally, the ratio 
 density responses is $e_Q(\iota\mathcal K\xi+\chi)/S$, equal to $e_Q$ under the common index
 (Appendix~\ref{app:split}). Applying this expression to pooled regression coefficients is a
 model-dependent calibration step, not a separate identification of environmental quality. We measure the load by fossil and industrial carbon-dioxide emissions per square
-kilometre of land, from the Global Carbon Budget as compiled by Our World in Data, and merge it with
+kilometre of land, from the Global Carbon Budget \citep{gcb2025} as compiled by Our World in Data \citep{owidco2}, and merge it with
 the UN World Population Prospects panel and with the World Values Survey. Carbon dioxide is not itself
 a local pollutant, but it is emitted together with the particulates, sulphur and nitrogen oxides that
 are, and it is the one emissions series available for all countries since 1950. Because emissions rise
@@ -1391,7 +1391,7 @@ pseudo-maximum likelihood with wave effects and the controls of Table~\ref{tab:p
 fertility in waves 1--7 and ideal fertility in waves 1--4, with the original
 $0\le\texttt{D017}\le8$ restriction for ideals; bootstrap over countries. Both panels use
 GDP per capita constructed from the GDP and population series in the OWID CO$_2$ dataset,
-with GDP from the Maddison Project Database. Panel~C of Table~\ref{tab:prefs} instead uses
+with GDP from the Maddison Project Database \citep{maddison2023}. Panel~C of Table~\ref{tab:prefs} instead uses
 the World Bank series. The PPML bootstrap intervals and standard errors are subject to the
 convergence qualification in Section~\ref{sub:prefs}. Because
 $-\ln(\text{CO}_2/\text{km}^2)=-\ln(\text{CO}_2/L)-\ln D$, the crowding coefficient measures the effect of
@@ -1540,7 +1540,8 @@ alongside the baseline.
 \emph{Clean research.} Each country's current clean progress is read from the average annual rate of change in its
 carbon-dioxide emissions per unit of GDP between 2005 and 2022,
 $g_{\text{int},i}=(I_{i,2022}/I_{i,2005})^{1/17}-1$, where $I$ is emission intensity, measured with the
-Global Carbon Budget emissions and the Maddison Project GDP series compiled by Our World in Data. The
+Global Carbon Budget emissions and the Maddison Project GDP series compiled by Our World in Data
+\citep{gcb2025,maddison2023,owidco2}. The
 rate is negative in every country we consider: per generation, $g_{B,i}=(1+g_{\text{int},i})^{-30}-1$. With population normalised to one in
 2023, current clean progress is $\delta_BR_i=g_{B,i}$, so clean effort can be measured relative to the
 effort that would produce the current measured progress, $m\equiv R/R_i$, without data on research

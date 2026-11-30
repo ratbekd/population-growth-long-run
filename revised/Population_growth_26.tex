@@ -124,7 +124,7 @@ innovation outpaces output growth. The habitat feedback supplies the stabilising
 research decides whether it can work. When clean innovation depends on the number of people, the two
 interact: the economies with the lowest fertility settle at the smallest populations, need the most
 clean research, and lose clean progress as their populations decline. In the calibrated model, the
-lowest-fertility economies need several times their current clean effort, and their populations
+lowest-fertility economies can need several times their current clean effort, and their populations
 stabilise only after a deep decline.
 
 The saturated long-run income-growth rate is determined by the ceiling of Strulik's bounded law of
@@ -313,7 +313,7 @@ income per capita, $y_t\equiv Y_t/L_t$, grow at a constant rate once population 
 \lim_{t\to\infty}\frac{y_{t+1}}{y_t}=1+g_y,
 \label{eq:limits_saturated}
 \end{align}
-where $g_y$ is set by the ceiling of idea growth and the returns to education. With the
+where $g_y$ is set by the ceiling of idea growth and the returns to ideas and to education. With the
 calibration of Section~\ref{sub:illustration}, it corresponds to income growth of $1.84$ per cent
 a year. The analysis below takes this long-run growth as given. During the transition, idea growth
 can stay near its lower bound for a long time (Remark~\ref{rem:transition}); Section~\ref{sec:quant}
@@ -1339,7 +1339,7 @@ common index. Interpreting the fixed-cost inversion $\hat\alpha$ as that taste a
 requires costs to be correctly specified. With a cost response, the inversion absorbs part of
 that response, as in the local identity \eqref{eq:xi_bound}. Locally, the ratio of pollution to
 density responses is $e_Q(\iota\mathcal K\xi+\chi)/S$, equal to $e_Q$ under the common index
-(Section~\ref{sub:split}). Applying this expression to pooled regression coefficients is a
+(Appendix~\ref{app:split}). Applying this expression to pooled regression coefficients is a
 model-dependent calibration step, not a separate identification of environmental quality. We measure the load by fossil and industrial carbon-dioxide emissions per square
 kilometre of land, from the Global Carbon Budget as compiled by Our World in Data, and merge it with
 the UN World Population Prospects panel and with the World Values Survey. Carbon dioxide is not itself
@@ -1579,7 +1579,7 @@ Large-load elasticity $\mu$ & $0.29$ & $\mu=e_Q(1+c_0)/c_0$ & \\
 Country taste level $\alpha_i$ & $\mathcal{A}(\text{TFR}_{2023}/2.1)$ & observed fertility & \ref{sub:xi}\\
 Current clean progress $g_{B,i}$ & $(1+g_{\text{int},i})^{-30}-1$ & CO$_2$ per unit of GDP, 2005--2022 & \\
 Scale effect $\nu$ & $0$--$0.5$ ($1$) & sensitivity range; cross-country evidence & \ref{app:nu}\\
-Quality in tastes $\iota$ & $1$ ($0$) & common index; $e_Q=0.51$ if $\iota=0$ & \ref{sub:split}\\
+Quality in tastes $\iota$ & $1$ ($0$) & common index; $e_Q=0.51$ if $\iota=0$ & \ref{app:split}\\
 Remediation effectiveness $r$ & $2$ & Appendix~\ref{app:calib} & \\
 \bottomrule
 \end{tabular}
@@ -1730,7 +1730,7 @@ doubles both $\xi$ and $\chi$. The value $e_Q=1$ is illustrative: the cross-coun
 clear pollution coefficient with a density coefficient close to zero, so they point to values above the
 within-country $0.235$ without identifying one; with it the
 maximum quality gain is $7.5$-fold. With quality in costs only, $e_Q=0.51$ is recalibrated to the same
-reduced form (Section~\ref{sub:split}).
+reduced form (Appendix~\ref{app:split}).
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
@@ -2073,8 +2073,7 @@ $A_t$.
 
 \subsection{Semi-endogenous clean knowledge}
 \label{app:semiendog}
-The threshold in Proposition~\ref{prop:threshold} is a condition on policy because the baseline
-clean-growth rate is proportional to research effort. Consider instead
+Instead of the baseline law \eqref{eq:B_law}, consider
 $B_{t+1}-B_t=B_t^{1-\beta_c}(R_tH_t)^{\lambda_c}$, the counterpart of the iso-elastic ideas law.
 This alternative changes both the returns to accumulated clean knowledge and the research input:
 it uses effective labour $R_tH_t$, allowing human capital to raise researchers' productivity, whereas

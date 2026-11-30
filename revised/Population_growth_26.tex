@@ -255,8 +255,9 @@ cross-country evidence on the scale effect.
 
 \subsection{Demography and habitat per capita}
 Time is discrete, $t=0,1,2,\dots$. In each period a generation of homogeneous adults makes fertility
-and education decisions for their children, who become workers in period $t+1$. There is no physical
-capital. Let $L_t$ denote the adult population, $n_t$ fertility, $h_t$ human capital per worker and
+and education decisions for their children, who become workers in period $t+1$. As in \citet{STRULIK2024104943}, there is no physical
+capital: long-run growth is set by ideas and human capital, and capital accumulation would not change
+the comparison of growth rates on which the results rest. Let $L_t$ denote the adult population, $n_t$ fertility, $h_t$ human capital per worker and
 $\ell_t$ labour supply per worker. Effective labour is $H_t=h_t\ell_tL_t$, and population evolves as
 \begin{align}
 L_{t+1}=n_tL_t .
@@ -323,7 +324,10 @@ Production degrades the habitat. Because output has mass, producing more of it r
 input, and the marginal product of resources is bounded \citep{DZHUMASHEV2024}; output cannot grow
 without a growing flow of materials, and with it of waste and emissions, unless technology reduces the
 pressure that each unit of output places on the environment. We capture that possibility with a stock of
-clean knowledge $B_t$ and define pressure on the habitat as output per unit of clean knowledge,
+clean knowledge $B_t$. Rather than add materials as a separate production input, we let them enter
+through this pressure: the flow of materials, waste and emissions rises with output and falls with clean
+knowledge, so the production function above omits them and their environmental cost is carried by the
+habitat. We define pressure on the habitat as output per unit of clean knowledge,
 \begin{align}
 P_t=\frac{Y_t}{B_t},
 \qquad
@@ -368,13 +372,18 @@ E_t=\bar E\,\mathcal{Q}(P_t;\tau_r),
 \label{eq:pressure}
 \end{align}
 where $\mathcal{Q}(P;\tau_r)$ behaves as $P^{-\mu}$, $\mu>0$, for large $P$, and $Q_\infty(\tau_r)$ is the
-quality of a habitat under no pressure. From here on, policy is constant: $R_t=R\ge0$ and
+quality of a habitat under no pressure. The constant elasticity $\mu$ at high pressure is a
+convenience: it yields closed-form rates of decline in Proposition~\ref{prop:threshold}(ii), whereas
+the threshold result in part (i) uses only the behaviour of quality as pressure vanishes. From here on, policy is constant: $R_t=R\ge0$ and
 $\tau_r\ge0$, with $\tau_r+R<1$. The government taxes all labour income, including research wages,
 at the rate $\tau_r+R$. It spends $\tau_r w_tH_t$ on remediation goods and hires $RH_t$ units of
 effective labour for clean research at the market wage, at a cost of $Rw_tH_t$. The clean-research
 share therefore equals the tax rate earmarked for it, and the government budget balances.
 The quality function indexes remediation by its expenditure share $\tau_r$, rather than its
-absolute expenditure: it specifies a scale-normalised remediation technology. Pressure and
+absolute expenditure: it specifies a scale-normalised remediation technology. With output growing
+without bound, a fixed absolute expenditure would become negligible, while a fixed share keeps the
+restoring effort in proportion to the economy whose pressure it offsets. We calibrate its effectiveness
+in Appendix~\ref{app:calib}. Pressure and
 remediation affect quality within the current period, whereas current research adds to $B_{t+1}$.
 
 \subsection{Households}
@@ -649,7 +658,9 @@ ideas: $\alpha_0=0.39$, $\gamma=0.26$, $\eta=0.07$, $\phi_0=0.138$, $\theta=0.83
 and $\vartheta=11$, so that $\Gamma=0.234$, $\alpha^\ast=(\phi_0+\Gamma)/(1-\phi_0)=0.432$ and fertility
 at $\alpha_0$ is $0.813$, a population decline of $0.69$ per cent a year with thirty-year generations.
 We set the ceiling of idea growth to $\bar g_A=0.0975$ per generation, so that income per capita grows
-at $1.84$ per cent a year in the saturated limit (Appendix~\ref{app:model}), close to Strulik's benchmark. For this illustration the habitat acts through tastes
+at $1.84$ per cent a year in the saturated limit (Appendix~\ref{app:model}), close to Strulik's benchmark.
+These values satisfy the saturation condition of Proposition~\ref{prop:saturation},
+$(1+\sigma)\theta=1.66>1$. For this illustration the habitat acts through tastes
 alone, $\alpha(\epsilon)=\alpha_0\epsilon^{\xi}$, with $\xi$ chosen so that doubling habitat per capita
 restores replacement, $\xi=\ln(\alpha^\ast/\alpha_0)/\ln2=0.146$, which gives
 $\mathcal{K}(\alpha^\ast)=1.883$ and $S=0.275$. Habitat is $\bar E(1+r\tau_r)/(1+P/\bar P)$, so that
@@ -966,7 +977,8 @@ in bin, falling by $0.129$ log points from the smallest settlements to cities ab
 
 Converting the slope to habitat units requires a value for $\varrho$. We assume sublinear area
 scaling with $\varrho=0.85$ as a benchmark and report $0.80$ and $0.90$ alongside it. The conversion
-is an assumption, not an estimate. At $\varrho=0.85$, \eqref{eq:xi_composite}
+is an assumption, not an estimate: the benchmark is illustrative, and the alternative values show how
+strongly the implied elasticities depend on it. At $\varrho=0.85$, \eqref{eq:xi_composite}
 implies
 \begin{align}
 \hat\xi=0.123\qquad[0.108,\,0.139],
@@ -2897,7 +2909,10 @@ main case evaluates each generation with the taste it actually has, $\alpha(\eps
 alternative evaluates every allocation with the same reference taste $\alpha^\ast$, so that a policy is
 not credited with changing preferences. In both cases we allow environmental quality to enter utility
 directly, as an amenity, through a term $\Psi\ln Q_t$ that households take as given and that therefore
-leaves their choices unchanged; $\Psi=0$ is the model of the previous sections.
+leaves their choices unchanged; $\Psi=0$ is the model of the previous sections. We have no estimate
+of $\Psi$ and treat it as a sensitivity range: $\Psi=0.5$ and $\Psi=1$, the latter giving quality the
+same weight as consumption, show how strongly the results depend on a direct value of the
+environment.
 
 \begin{proposition}[Remediation in the long run]
 \label{prop:welfare}
